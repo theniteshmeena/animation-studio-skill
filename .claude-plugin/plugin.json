@@ -1,8 +1,8 @@
 {
   "name": "animation-studio",
   "displayName": "Animation Studio",
-  "version": "1.0.0",
-  "description": "A 2D film studio in code: hands that really hold, walks with planted feet, camera, lamp light, transitions, effects, captions and painted backgrounds, rendered to video.",
+  "version": "1.1.0",
+  "description": "A film studio in code: hands that really hold, walks with planted feet, camera, lamp light, transitions, effects, captions and painted backgrounds, drawn in 2D or with realistic 3D people, rendered to video.",
   "author": {
     "name": "Nitesh Kumar Meena",
     "url": "https://github.com/theniteshmeena"
@@ -10,5 +10,5 @@
   "homepage": "https://github.com/theniteshmeena/animation-studio-skill",
   "repository": "https://github.com/theniteshmeena/animation-studio-skill",
   "license": "MIT",
-  "keywords": ["animation", "2d-animation", "video", "reels", "shorts", "character-animation", "motion-graphics", "canvas", "ffmpeg", "hand-pose", "walk-cycle"]
+  "keywords": ["animation", "2d-animation", "3d-character", "video", "reels", "shorts", "character-animation", "motion-graphics", "canvas", "blender", "ffmpeg", "hand-pose", "walk-cycle"]
 }

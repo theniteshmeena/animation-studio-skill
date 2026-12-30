@@ -1,6 +1,7 @@
 /* Draws the pictures of the README with the studio itself.
    node docs/pictures.mjs sheets                      hands, walk, light, joins, backgrounds
-   SIZE=1600x640 node docs/pictures.mjs banner        the banner ; SIZE=1280x640 ... social      the link preview */
+   SIZE=1600x640 node docs/pictures.mjs banner        the banner ; SIZE=1280x640 ... social      the link preview
+   node docs/pictures.mjs person                      the 3D person in the street, after pictures3d.py person */
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -188,6 +189,21 @@ if (what === 'sheets') {
     });
     save(c, 'backgrounds.jpg', 1600, 90);
   }
+} else if (what === 'person') {
+  const { person, follow } = await import(S + 'engine/people.mjs');
+  await ST.load('street');
+  const c = createCanvas(W, H),
+    [x, y] = follow('person', 'lamp', 0);
+  setG(c.getContext('2d'));
+  ST.lampLit('street', { x: 600, y: 1010, z: 1.28, r: 0 }, 1, '#4e4c9c', x, y, 950, { blur: 9 });
+  L.glow(x, y, 640, '#ffa640', 0.4);
+  L.motes(3.3, 26, { a: 0.6 });
+  K.actor(() => person('person', 0), { shadow: [14, 10, 40, 0.4] });
+  L.glow(x, y, 210, '#ffb84a', 0.35);
+  ST.grade({});
+  const part = createCanvas(1080, 810);
+  part.getContext('2d').drawImage(c, 0, -180);
+  save(part, 'person-3d.jpg', 1080, 90);
 } else {
   await ST.load('starroad');
   const c = createCanvas(W, H),

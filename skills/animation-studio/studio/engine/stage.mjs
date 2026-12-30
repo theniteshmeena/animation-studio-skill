@@ -16,12 +16,12 @@ export async function load(...names) {
   }
 }
 const soft = {};
-/* a copy out of focus, made once */
+/* a copy out of focus, made once ; n is a name or a picture that tinted() made */
 export function blurred(n, px) {
-  const k = n + px;
+  const i = typeof n === 'string' ? IMG[n] : n,
+    k = (typeof n === 'string' ? n : (n.key ||= 'picture' + Object.keys(soft).length)) + '~' + px;
   if (!soft[k]) {
-    const i = IMG[n],
-      c = createCanvas(Math.round(i.width / 2), Math.round(i.height / 2)),
+    const c = createCanvas(Math.round(i.width / 2), Math.round(i.height / 2)),
       x = c.getContext('2d');
     x.filter = `blur(${px / 2}px)`;
     x.drawImage(i, -6, -6, c.width + 12, c.height + 12);
@@ -66,12 +66,12 @@ export function world(C, depth, fn) {
   fn();
   g.restore();
 }
-/* a plate in the world. s size, ox / oy shift, blur, a. It must cover the frame at every camera position: check with tools/edges.py */
+/* a plate in the world. s size, ox / oy shift, blur, a. It must cover the frame at every camera position: tools/check.py finds gaps */
 export const FIT = Math.max(W / 1080, H / 1920);
 export function plate(n, C, depth, o = {}) {
   if (typeof n === 'string' && !IMG[n]) throw new Error(`plate '${n}' is not loaded: add it to load() in film/film.mjs`);
   const src = typeof n === 'string' ? IMG[n] : n,
-    im = typeof n === 'string' && o.blur ? blurred(n, o.blur) : src,
+    im = o.blur ? blurred(n, o.blur) : src,
     s = (o.s || 1) * FIT,
     w = src.width * s,
     h = src.height * s;

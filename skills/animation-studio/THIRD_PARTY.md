@@ -8,7 +8,9 @@ The studio itself is MIT, see `LICENSE` in the repository. These parts come from
 | Mukta (SemiBold, ExtraBold) | `studio/fonts/Mukta-*.ttf` | Girish Dalvi, Ek Type | SIL Open Font License 1.1, `studio/fonts/OFL-Mukta.txt` |
 | Baloo 2 (ExtraBold) | `studio/fonts/Baloo2-800.ttf` | The Baloo 2 Project Authors | SIL Open Font License 1.1, `studio/fonts/OFL-Baloo2.txt` |
 
-Installed by you and not part of this repository: `@napi-rs/canvas` (MIT), ffmpeg (LGPL or GPL, depending on the build), numpy, scipy, Pillow and OpenCV for new backgrounds.
+Fetched by `studio3d/get.py` when you ask for it, and not part of this repository: people and movements of the Microsoft Rocketbox Avatar Library, https://github.com/microsoft/Microsoft-Rocketbox, MIT, Copyright (c) 2020 Microsoft. The person in the 3D pictures of the README is `Business_Female_01` from this library.
+
+Installed by you and not part of this repository: `@napi-rs/canvas` (MIT), ffmpeg (LGPL or GPL, depending on the build), numpy, scipy, Pillow and OpenCV for new backgrounds, and Blender as a Python module (`bpy`, GPL) for 3D people.
 
 ## Licence of the hand mesh
 

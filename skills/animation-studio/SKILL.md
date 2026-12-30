@@ -1,8 +1,8 @@
 ---
 name: animation-studio
-description: Builds 2D animated videos in code with film-quality movement. Posed 3D hands that really grip, walks whose feet stay planted, arms on arcs, a moving camera with depth, lamp light, 12 kinds of transitions, effects, animated captions and detailed relief-lit backgrounds, rendered with Node canvas and ffmpeg to 1080x1920 or any size. Use it for any animated video, reel, short, explainer, character animation, hand pose, walk cycle, motion graphic, spinner, transition or animated scene, and for fixing stiff movement, wrong hands or sliding feet, even if the user only says "make a video of" or "animate this". Pictures only, no sound.
+description: Builds animated videos in code with film-quality movement, drawn in 2D or with realistic 3D people. Posed hands that really grip, walks whose feet stay planted, arms on arcs, a moving camera with depth, lamp light, 12 kinds of transitions, effects, animated captions and detailed relief-lit backgrounds, rendered with Node canvas, ffmpeg and (for 3D people) Blender to 1080x1920 or any size. Use it for any animated video, reel, short, explainer, character animation, 3D character, hand pose, walk cycle, motion graphic, spinner, transition or animated scene, and for fixing stiff movement, wrong hands or sliding feet, even if the user only says "make a video of" or "animate this". Pictures only, no sound.
 license: MIT
-compatibility: Node.js 20+, ffmpeg. New backgrounds need Python 3 with numpy, scipy, pillow and opencv.
+compatibility: Node.js 20+, ffmpeg. New backgrounds need Python 3 with numpy, scipy, pillow and opencv. 3D people need git and Blender as a Python module (bpy).
 ---
 
 # Animation studio
@@ -32,6 +32,10 @@ Every full render costs minutes, and most mistakes show in a single still. So:
 6. **One full render.** Delete `seg/`, run `node tools/render.mjs seg` in two terminals at once, join, check, and look at a sheet made from the finished file.
 
 Show the user a still of every new character before the full render. A character is quick to change in a still and slow to change in a film.
+
+## Drawn or real?
+
+The 2D figure is the normal way: drawn, quick, 0.3 s per picture. For people who should look real there is `studio3d/`: it renders posed 3D people on a clear background, and the 2D studio puts them into its places with its light, joins and captions. It costs about 25 s per full-size picture on two cores and a large download, so use it when the user wants realistic people. Read `reference/people-3d.md` first.
 
 ## A shot
 
@@ -80,6 +84,7 @@ Each line is a mistake that viewers notice at once.
 | `engine/joins.mjs`, `fx.mjs`, `text.mjs`, `props.mjs`, `spinner.mjs` | transitions, effects, captions, things to hold, the wheel | `reference/joins-effects-words.md` |
 | `bg/` | painter for carved, sunlit backgrounds; six ready scenes | `reference/backgrounds.md` |
 | `tools/` | look, crop, hands, render, join, check | `reference/render-and-check.md` |
+| `../studio3d/`, `engine/people.mjs` | realistic 3D people: arms, hands that hold, faces, light; and the bridge into 2D shots | `reference/people-3d.md` |
 | `film/` | the film itself; now a 16 s demo that shows one principle per shot | |
 
 `node tools/hands.mjs hands.png` draws every gesture on one sheet. Choose from it instead of guessing. `npm test` draws every part once and measures the promises: contact of the fingers, planted feet, repeatable frames. Run it after you change something in `engine/`.
@@ -88,4 +93,4 @@ Read the reference file before you use that part for the first time. The engine 
 
 ## Not included
 
-Sound of any kind, lip sync, scripts and finished characters. The clay mannequin is a stand-in that shows how the rig works: build the user's own characters from the same parts.
+Sound of any kind, lip sync, scripts and finished characters. The clay mannequin is a stand-in that shows how the rig works: build the user's own characters from the same parts. The 3D people are strangers from a free library, fetched when needed.

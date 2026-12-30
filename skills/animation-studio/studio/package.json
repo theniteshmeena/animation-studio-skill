@@ -1,6 +1,6 @@
 {
   "name": "animation-studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "A 2D film studio in code: posed hands, walks, camera, light, joins, effects and painted backgrounds.",

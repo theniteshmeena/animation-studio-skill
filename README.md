@@ -5,7 +5,7 @@
 <h1 align="center">Animation Studio</h1>
 
 <p align="center">
-  <b>A Claude skill that makes 2D animated videos entirely in code.</b><br>
+  <b>A Claude skill that makes animated videos entirely in code, drawn in 2D or with realistic 3D people.</b><br>
   You say what should happen. Claude plans the shots, draws every frame, checks the hands and renders the film.
 </p>
 
@@ -21,12 +21,12 @@
 <p align="center">
   <img src="docs/loop-walk.gif" width="32%" alt="A clay figure walks through a street at dusk with a lantern. Its light moves along the shops.">
   <img src="docs/loop-hold.gif" width="32%" alt="The figure reaches up and takes a star out of the sky with thumb and first finger.">
-  <img src="docs/loop-wheel.gif" width="32%" alt="A golden wheel spins, slows down and stops.">
+  <img src="docs/loop-3d.gif" width="32%" alt="A realistic 3D woman lifts a lantern in a painted street at dusk, looks at it and smiles. The light moves over her face and over the wall.">
 </p>
 
 <p align="center">
   <b><a href="docs/demo.mp4">Watch the 16 second demo film</a></b><br>
-  <sub>No image generator, no stock footage, no drawing tablet. Every picture on this page was drawn by the code in this repository.</sub>
+  <sub>No image generator, no stock footage, no drawing tablet. Every picture on this page was made with the code in this repository.</sub>
 </p>
 
 ---
@@ -36,6 +36,8 @@
 > Make a 12 second reel: a boy in a yellow raincoat plants a glowing seed, and a tree of light grows.
 
 > Animate two hands opening an old letter. Close-up, warm lamp from the left.
+
+> A realistic woman lifts a lantern in a dark street and smiles at the camera. 5 seconds.
 
 > Turn these five steps into a 30 second explainer, 1920x1080, with animated captions.
 
@@ -68,6 +70,12 @@ Cheap animation gives itself away in the same few places. The studio has a real 
 
 Heel, flat, toe, swing. The steps get shorter when the figure slows down, the hips sink with the weight, and the arms answer the legs.
 
+### Speed with weight
+
+<p align="center"><img src="docs/loop-wheel.gif" width="32%" alt="A golden wheel spins, slows down peg by peg and stops."></p>
+
+Nothing starts or stops at once. A big move pulls back first, a wheel slows down peg by peg, and what hangs on a figure swings on after the stop.
+
 ### Light with a source
 
 <p align="center"><img src="docs/light.jpg" width="92%" alt="The same figure four times: pasted on, with the colour of the room, with the lamp, with a rim light."></p>
@@ -78,6 +86,16 @@ One call puts a character into the scene. When the lamp moves, its light moves o
   <img src="docs/loop-light.gif" width="32%" alt="Two cupped hands, lit by the star that floats above them.">
   <img src="docs/loop-dawn.gif" width="32%" alt="A grey night on a bridge turns into a coloured morning, and the figure cheers.">
 </p>
+
+### Drawn, or real
+
+<p align="center"><img src="docs/person-3d.jpg" width="92%" alt="A realistic 3D woman in a painted street at dusk holds up a lantern and smiles. The flame lights her face, her sleeve and the shops behind her."></p>
+
+The same studio can use realistic people. `studio3d` poses them in Blender, with motion capture for the body, a wrist that never bends further than a wrist can, and fingers that close until the skin touches. Then they walk into the painted places, with the same light, joins and captions.
+
+<p align="center"><img src="docs/hands-3d.jpg" width="92%" alt="Four realistic hands: on the handle of a lantern, round a ball, with a coin between thumb and first finger, and round a staff."></p>
+
+115 people and 471 movements are one command away. They come from Microsoft's free Rocketbox library and are fetched only when you ask for them.
 
 ### Joins that carry the movement
 
@@ -91,7 +109,7 @@ Six scene scripts, seven backgrounds. Copy the nearest one, change the arches, t
 
 ## Install
 
-You need [Node.js](https://nodejs.org) 20 or newer and [ffmpeg](https://ffmpeg.org). Python 3 is only needed to paint new backgrounds. Choose one way.
+You need [Node.js](https://nodejs.org) 20 or newer and [ffmpeg](https://ffmpeg.org). Python 3 is only needed to paint new backgrounds, and [Blender as a Python module](https://pypi.org/project/bpy/) only for the 3D people. Choose one way.
 
 **Claude Code, as a plugin** (easy to update)
 
@@ -155,13 +173,14 @@ Every frame depends on `t` alone. So you can draw second 11.4 without drawing th
 ```text
 skills/animation-studio/
   SKILL.md            what Claude reads first: order of work, rules, map
-  reference/          seven short guides: movement, hands, characters, light and camera,
-                      joins and effects and words, backgrounds, rendering and checking
+  reference/          eight short guides: movement, hands, characters, light and camera,
+                      joins and effects and words, backgrounds, people in 3D, rendering and checking
   studio/
     engine/           hands, body, walk, camera, light, 12 joins, effects, captions, props, wheel
     bg/               the background painter and six scenes
     film/             the demo film: five shots, one principle each
     tools/            look, crop, hands, render, join, check, self-test
+  studio3d/           realistic people: posing, faces, light, rendering, and the frames in between
 ```
 
 The guides are written for Claude, but they are good reading for anyone who animates in code: how to time a move, why a wrist looks broken, where the brightest spot belongs.
@@ -180,11 +199,20 @@ ok    the same second gives the same picture
 ok    5 shots of the film survive their joins
 ```
 
+`python3 test3d.py` does the same on the real skin of a 3D person:
+
+```text
+ok    the fingers touch what they hold  (largest gap 0.7 mm)
+ok    and do not go through it  (deepest 2.4 mm)
+ok    no wrist bends further than a wrist can  (limits 24 back, 20 forward, 11 sideways, in degrees)
+ok    the arms stay when the head turns  (0.00 mm)
+```
+
 And `tools/check.py` watches the finished video for jumps, gaps at the edges and flashes. More than two bright flashes in a second are reported, because they can harm people with epilepsy.
 
 ## Questions
 
-**Does it need a graphics card?** No. It draws on the processor. The demo film (480 frames in 1080x1920) takes about two minutes on two cores.
+**Does it need a graphics card?** No. It draws on the processor. The demo film (480 frames in 1080x1920) takes about two minutes on two cores. 3D people need more patience: about 6 seconds per picture in 540x960, about 25 in 1080x1920.
 
 **Reels, Shorts, YouTube, square?** All of them. 1080x1920 at 30 fps is the default, and `film/config.json` changes it. Say the shape first, so the shots are laid out for it.
 
@@ -192,7 +220,7 @@ And `tools/check.py` watches the finished video for jumps, gaps at the edges and
 
 **Does it make sound?** No, pictures only. Lay your own voice and music under the finished video.
 
-**Are there ready characters?** Only the clay mannequin, as a stand-in. You describe your own hero, and Claude builds it from the same arms, legs, hands and cloth.
+**Are there ready characters?** In 2D only the clay mannequin, as a stand-in: you describe your own hero, and Claude builds it from the same arms, legs, hands and cloth. In 3D you can choose one of 115 people.
 
 **May I earn money with the films?** Yes. The licence is MIT, and what you make is yours.
 
@@ -213,4 +241,4 @@ Made something with it? Show it in the [issues](https://github.com/theniteshmeen
 
 ## Licence
 
-[MIT](LICENSE). The hand mesh and the fonts come from others and keep their own free licences: see [THIRD_PARTY.md](skills/animation-studio/THIRD_PARTY.md).
+[MIT](LICENSE). The hand mesh, the fonts and the 3D people come from others and keep their own free licences: see [THIRD_PARTY.md](skills/animation-studio/THIRD_PARTY.md).

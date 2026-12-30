@@ -21,7 +21,7 @@ actor(() => world(C, 1, () => mannequin({...})), {
 
 Decide where the brightest spot is, and let the light go there before the action does. The surroundings are at least twice as dark: `mood(edgeColour, '#ffffff', x, y, r0, r1, strength)`.
 
-`lampLit(plate, C, depth, duskColour, x, y, radius)` paints the background in dusk colours with one pool of its true colours round a lamp. Move x and y with the lamp and the paint wakes up as it passes.
+`lampLit(plate, C, depth, duskColour, x, y, radius)` paints the background in dusk colours with one pool of its true colours round a lamp. Move x and y with the lamp and the paint wakes up as it passes. A last argument `{ blur: 9 }` puts it out of focus.
 
 A small bright thing (star, flame, screen) is three layers: `glow` large and weak, `glow` small and strong, then the thing. Then it lights the face: `key` at the same place.
 

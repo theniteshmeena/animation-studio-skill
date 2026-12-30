@@ -1,6 +1,6 @@
 {
   "name": "animation-studio-skill",
-  "description": "Animation Studio: a 2D film studio in code, as a skill for Claude.",
+  "description": "Animation Studio: a film studio in code, as a skill for Claude.",
   "owner": {
     "name": "Nitesh Kumar Meena",
     "url": "https://github.com/theniteshmeena"
@@ -9,7 +9,7 @@
     {
       "name": "animation-studio",
       "source": "./",
-      "description": "Makes 2D animated videos in code: posed hands, planted walks, camera, light, transitions, effects, captions and painted backgrounds.",
+      "description": "Makes animated videos in code, drawn in 2D or with realistic 3D people: posed hands, planted walks, camera, light, transitions, effects, captions and painted backgrounds.",
       "category": "design"
     }
   ]

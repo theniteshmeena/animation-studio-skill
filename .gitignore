@@ -6,3 +6,10 @@ __pycache__/
 # finished films and scratch pictures stay out of the repo
 skills/animation-studio/studio/out/
 skills/animation-studio/studio/seg/
+# people, clips and pictures that studio3d fetches or renders
+skills/animation-studio/studio3d/library/
+skills/animation-studio/studio3d/figures/
+skills/animation-studio/studio3d/motion/
+skills/animation-studio/studio3d/frames/
+skills/animation-studio/studio/frames/
+look_*.png

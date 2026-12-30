@@ -14,6 +14,8 @@ node tools/look.mjs look.png 6 24          # 24 moments of the demo film
 
 Open `look.png` before and after. The tests find broken contact and sliding feet, but they cannot see taste.
 
+For a change in `studio3d/`, make a work folder with `bash studio3d/setup.sh ~/my-people` and run `python3 test3d.py` in it.
+
 ## Rules that keep the studio working
 
 - **Everything comes from `t`.** No `Math.random()`, no counters, nothing kept from the frame before. Use `hash`, `noise` and `rng`.
