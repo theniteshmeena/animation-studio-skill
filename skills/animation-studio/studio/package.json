@@ -1,0 +1,18 @@
+{
+  "name": "animation-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A 2D film studio in code: posed hands, walks, camera, light, joins, effects and painted backgrounds.",
+  "license": "MIT",
+  "scripts": {
+    "look": "node tools/look.mjs",
+    "crop": "node tools/crop.mjs",
+    "hands": "node tools/hands.mjs",
+    "render": "node tools/render.mjs",
+    "test": "node tools/selftest.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1"
+  }
+}

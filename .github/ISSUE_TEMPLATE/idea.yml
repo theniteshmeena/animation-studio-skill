@@ -1,0 +1,9 @@
+name: Idea, or show what you made
+description: A gesture, a join, a place that is missing, or a film made with the studio
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to add or show?
+    validations:
+      required: true

@@ -1,0 +1,25 @@
+name: Something looks or works wrong
+description: A broken hand, a sliding foot, a flicker, an error message
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you see, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: shot
+    attributes:
+      label: The shot, or what you asked Claude for
+      description: The code of the shot, or your words. The second of the film helps too.
+  - type: textarea
+    id: picture
+    attributes:
+      label: A picture
+      description: From node tools/look.mjs or node tools/crop.mjs. Drag it in here.
+  - type: input
+    id: system
+    attributes:
+      label: System
+      placeholder: macOS 15, Node 22, Claude Code
