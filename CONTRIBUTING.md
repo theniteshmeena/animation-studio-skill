@@ -21,6 +21,7 @@ Open `look.png` before and after. The tests find broken contact and sliding feet
 - **No more than two bright flashes in a second.**
 - **Only your own work, or work with a free licence.** Name the source in `skills/animation-studio/THIRD_PARTY.md`. No known characters, no logos, no pictures of real people.
 - If a part is new, say in the matching file under `reference/` when to use it, in one or two sentences. Claude reads those files, so short and exact beats long.
+- After a change under `skills/`, run `bash docs/pack.sh`. It packs the zip that people upload in the Claude app.
 - The pictures of the README are drawn by `docs/pictures.mjs`. If your change alters them, draw them again.
 
 ## Report a fault

@@ -20,3 +20,6 @@ jobs:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - run: npm test
+      - name: The zip for the Claude app is up to date
+        working-directory: .
+        run: bash docs/pack.sh --check

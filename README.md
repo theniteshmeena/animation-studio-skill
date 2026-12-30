@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/theniteshmeena/animation-studio-skill/actions/workflows/test.yml"><img alt="Tests" src="https://github.com/theniteshmeena/animation-studio-skill/actions/workflows/test.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-f2a93b"></a>
   <a href="#install"><img alt="Claude skill and plugin" src="https://img.shields.io/badge/Claude-skill%20%2B%20plugin-d97757"></a>
   <img alt="Node.js 20 or newer" src="https://img.shields.io/badge/Node.js-20%2B-3f8f4f">
@@ -111,8 +112,8 @@ For one project only, copy it into `.claude/skills/` of that project. That way i
 
 **The Claude app** (web, desktop, phone)
 
-1. Download `animation-studio.zip` from the [latest release](https://github.com/theniteshmeena/animation-studio-skill/releases/latest).
-2. In Claude open [Plugins](https://claude.ai/plugins), press **Add**, then **Upload plugin**, and choose the file. Code execution has to be switched on.
+1. Download [animation-studio.zip](https://github.com/theniteshmeena/animation-studio-skill/raw/main/download/animation-studio.zip).
+2. Open [claude.ai/plugins](https://claude.ai/plugins), press **Add**, then **Upload plugin**, and choose the file. Code execution has to be switched on.
 
 **Other agents that read `SKILL.md`** (Codex, Cursor, OpenCode and more)
 
